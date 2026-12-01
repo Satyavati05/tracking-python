@@ -13,4 +13,14 @@ A list is a data structure use to store mutiple elements in one variable. They a
 Functions are an important programming concepts because it helps us to write a reuseable and organised code. A function is a reuseable block of code that performs a specific task.
 """
 # Maximum Subarray — Kadane's Algorithm
-# Given an integer array, find the contiguous subarray (containing at least one number) that has the largest sum. Return that sum.
+# Given an integer array, find the contiguous subarray that has maximum possible sum.
+def maxSubarray(nums):
+    current_sum = nums[0]
+    maximum_sum = nums[0]
+
+    for num in nums[1:]:
+        current_sum = max(num,current_sum+num)
+        maximum_sum = max(current_sum,maximum_sum)
+    return maximum_sum
+nums = [-2,1,-3,4,-1,2,-5,4] # 5
+print(maxSubarray(nums)) # time complexity---O(n) # space complexity----O(1)
